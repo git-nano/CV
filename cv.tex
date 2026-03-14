@@ -1,0 +1,58 @@
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.2cm,right=1.2cm,top=1cm,bottom=1cm,columnsep=0.75cm}
+\usepackage[utf8]{inputenc}
+\usepackage{paracol}
+\usepackage{import}
+\usepackage{ifthen}
+\usepackage{svg}
+
+
+\ifxetexorluatex
+  \setmainfont{Roboto Slab}
+  \setsansfont{Lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage[rm]{roboto}
+  \usepackage[defaultsans]{lato}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+\definecolor{PrimaryColor}{HTML}{001F5A} % DarkBlue headings
+\definecolor{SecondaryColor}{HTML}{0039AC} % NormalBlue used in sidepanel
+\definecolor{ThirdColor}{HTML}{F3890B} % Orange used for lines and picture border
+\definecolor{BodyColor}{HTML}{666666} % Gray-text
+\definecolor{EmphasisColor}{HTML}{2E2E2E} % DarkGray text header
+\definecolor{BackgroundColor}{HTML}{FFFFFF} % White page
+
+\colorlet{name}{PrimaryColor}
+\colorlet{tagline}{SecondaryColor}
+\colorlet{heading}{PrimaryColor}
+\colorlet{headingrule}{ThirdColor}
+\colorlet{subheading}{SecondaryColor}
+\colorlet{accent}{PrimaryColor}
+\colorlet{emphasis}{EmphasisColor}
+\colorlet{body}{BodyColor}
+\pagecolor{BackgroundColor}
+
+\renewcommand{\namefont}{\Huge\rmfamily\bfseries}
+\renewcommand{\personalinfofont}{\small\bfseries}
+\renewcommand{\cvsectionfont}{\LARGE\rmfamily\bfseries}
+%\renewcommand{\cvsubsectionfont}{\large\bfseries}
+%\renewcommand{\itemmarker}{{\small\textbullet}}
+
+\newif\ifgerman
+
+\begin{document}
+
+\germantrue
+
+\import{parts}{pages}
+
+\newpage
+
+\germanfalse
+
+\import{parts}{pages}
+
+\end{document}
